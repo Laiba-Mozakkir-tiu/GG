@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Shared app state lives in `src/components/gg/GGProvider.tsx` (React Context persisted to localStorage, synced across tabs by the `storage` event); pure state helpers and types in `src/lib/gg-state.ts`. Why: the teacher remote, smartboard and parent views must stay in sync without a backend.
+- The signed-in role is per-tab in sessionStorage (`src/components/gg/session.tsx`); each role route guards itself and there is no cross-role navigation. Why: teacher and smartboard run side by side in separate tabs.
+- Lesson content is data in `src/lib/lessons.ts`; views render from it and never hard-code lesson copy. Why: six lessons share one smartboard, teacher and parent flow.
+- Illustration and UI colours are CSS tokens in `src/styles.css` (`var(--sprout)` etc.), also inside SVG fills. Why: one palette source.
